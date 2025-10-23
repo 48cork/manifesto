@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Manifesto Comunista - Análise Interativa</title>
+    <style>
+        :root {
+            --primary: #c62828;
+            --primary-dark: #8e0000;
+            --secondary: #212121;
+            --accent: #ffab00;
+            --light: #f5f5f5;
+            --gray: #757575;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--gray);
+        }
+        
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .tab-button:hover {
+            color: var(--primary);
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #eeeeee;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(198, 40, 40, 0.1);
+        }
+        
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #f44336;
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--gray);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #616161;
+        }
+        
+        .activity-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .result-box {
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            display: none;
+        }
+        
+        .result-box.correct {
+            background-color: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+        }
+        
+        .result-box.incorrect {
+            background-color: rgba(244, 67, 54, 0.1);
+            border: 1px solid #f44336;
+            color: #c62828;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>O Manifesto do Partido Comunista</h1>
+        <p class="subtitle">Uma análise interativa da obra de Karl Marx e Friedrich Engels e sua relevância para os dias atuais</p>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-button active" data-tab="resumo">Resumo da Obra</button>
+            <button class="tab-button" data-tab="atualidade">Relevância Atual</button>
+            <button class="tab-button" data-tab="quiz">Quiz Interativo</button>
+            <button class="tab-button" data-tab="atividade">Atividade para Calouros</button>
+        </div>
+        
+        <div id="resumo" class="tab-content active">
+            <div class="card">
+                <h2>O Manifesto do Partido Comunista (1848)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Autores</strong></td>
+                            <td>Karl Marx e Friedrich Engels</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contexto Histórico</strong></td>
+                            <td>Publicado em 1848, no auge da Revolução Industrial. Período de condições precárias de trabalho, exploração da classe operária e surgimento de movimentos operários na Europa.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objetivo Principal</strong></td>
+                            <td>Expor os fundamentos teóricos do socialismo científico e conclamar a união dos proletários (trabalhadores) para derrubar a burguesia (classe dominante) e construir uma sociedade sem classes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ideias Centrais</strong></td>
+                            <td>
+                                <ul>
+                                    <li><strong>Luta de Classes:</strong> A história é a história da luta de classes.</li>
+                                    <li><strong>Burguesia x Proletariado:</strong> A sociedade moderna divide-se nessas duas classes antagônicas.</li>
+                                    <li><strong>Crítica ao Capitalismo:</strong> Acumulação de capital gera exploração e alienação.</li>
+                                    <li><strong>Papel Revolucionário do Proletariado:</strong> Os trabalhadores devem tomar o poder.</li>
+                                    <li><strong>Abolição da Propriedade Privada:</strong> Fim da propriedade dos meios de produção como base para uma sociedade comunista.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conclusão Famosa</strong></td>
+                            <td>"<strong>Proletários de todos os países, uni-vis!</strong>"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="atualidade" class="tab-content">
+            <div class="card">
+                <h2>Como o Manifesto Ajuda a Entender Problemas Atuais?</h2>
+                <p>Apesar de ter mais de 170 anos, a análise de Marx e Engels permanece surpreendentemente relevante para diagnosticar questões contemporâneas:</p>
+                
+                <div class="card">
+                    <h3>1. Desigualdade Social e Concentração de Riqueza</h3>
+                    <p>O Manifesto descreve como o capitalismo tende a concentrar a riqueza em poucas mãos. Hoje, os relatórios da Oxfam frequentemente mostram que uma ínfima parcela da população mundial detém mais riqueza que a metade mais pobre, validando essa análise.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>2. Precarição do Trabalho</h3>
+                    <p>A figura do "trabalhador de aplicativo" (uberização) é um exemplo moderno da exploração descrita no Manifesto. Jornadas longas, falta de direitos trabalhistas e insegurança são características que remetem ao proletariado do século XIX.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>3. Crises Econômicas Cíclicas</h3>
+                    <p>Marx previu que o capitalismo estaria sujeito a crises periódicas de superprodução e especulação, como a Crise de 2008.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>4. Globalização</h3>
+                    <p>O Manifesto previu a expansão global do capitalismo ("a necessidade de um mercado sempre crescente para os seus produtos persegue a burguesia por todo o globo terrestre"), criando um sistema de interdependência econômica e cultural.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>5. Lutas por Reconhecimento</h3>
+                    <p>A ideia de "luta de classes" pode ser ampliada para entender outras formas de conflito social modernas, como os movimentos por justiça racial, de gênero e ambientais, que também questionam estruturas de poder estabelecidas.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="quiz" class="tab-content">
+            <div class="card">
+                <h2>Quiz: Teste Seu Conhecimento sobre o Manifesto</h2>
+                <p>Responda as questões abaixo para testar seu entendimento sobre o Manifesto Comunista.</p>
+                
+                <div id="quiz-container">
+                    <div class="quiz-question" id="question-1">
+                        <h3>1. Qual é a famosa frase que encerra o Manifesto Comunista?</h3>
+                        <button class="quiz-option" data-correct="false">"Pensar é fácil, agir é difícil!"</button>
+                        <button class="quiz-option" data-correct="true">"Proletários de todos os países, uni-vos!"</button>
+                        <button class="quiz-option" data-correct="false">"A propriedade é um roubo!"</button>
+                        <div class="result-box"></div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question-2">
+                        <h3>2. Segundo Marx e Engels, qual é o motor da história?</h3>
+                        <button class="quiz-option" data-correct="false">As ideias dos grandes filósofos.</button>
+                        <button class="quiz-option" data-correct="true">A luta de classes.</button>
+                        <button class="quiz-option" data-correct="false">O avanço tecnológico.</button>
+                        <div class="result-box"></div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question-3">
+                        <h3>3. O que o Manifesto propõe como um dos primeiros passos após a tomada do poder pelo proletariado?</h3>
+                        <button class="quiz-option" data-correct="false">Aumentar os impostos para os pobres.</button>
+                        <button class="quiz-option" data-correct="true">Abolir a propriedade privada dos meios de produção.</button>
+                        <button class="quiz-option" data-correct="false">Estabelecer uma monarquia constitucional.</button>
+                        <div class="result-box"></div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question-4">
+                        <h3>4. Qual das alternativas abaixo NÃO é uma crítica que o Manifesto faz à burguesia?</h3>
+                        <button class="quiz-option" data-correct="false">Ela transformou todas as relações humanas em relações meramente mercadológicas.</button>
+                        <button class="quiz-option" data-correct="false">Ela criou um sistema de produção que gera crises cíclicas.</button>
+                        <button class="quiz-option" data-correct="true">Ela foi incapaz de aumentar a produtividade do trabalho em comparação com épocas anteriores.</button>
+                        <div class="result-box"></div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question-5">
+                        <h3>5. O conceito de que os trabalhadores não têm controle sobre o produto do seu trabalho e se sentem estranhos ao próprio processo produtivo é chamado de:</h3>
+                        <button class="quiz-option" data-correct="false">Exploração.</button>
+                        <button class="quiz-option" data-correct="false">Mais-valia.</button>
+                        <button class="quiz-option" data-correct="true">Alienação.</button>
+                        <div class="result-box"></div>
+                    </div>
+                </div>
+                
+                <button id="check-answers" class="btn">Verificar Respostas</button>
+                <button id="reset-quiz" class="btn btn-secondary">Reiniciar Quiz</button>
+            </div>
+        </div>
+        
+        <div id="atividade" class="tab-content">
+            <div class="activity-section">
+                <h2>Atividade para Calouros: "O Jogo da Revolução: Manifesto na Universidade"</h2>
+                <p><strong>Objetivo:</strong> Compreender os conceitos centrais do Manifesto Comunista de forma lúdica, aplicando-os a um contexto familiar: a vida universitária.</p>
+                <p><strong>Duração:</strong> 45-60 minutos.</p>
+                <p><strong>Materiais:</strong> Quadro branco/papelógrafo, canetas, post-its, cópias resumidas dos conceitos-chave do Manifesto.</p>
+                
+                <div class="step">
+                    <h3><span class="step-number">1</span> Aquecimento (10 min): "A Universidade é uma Luta de Classes?"</h3>
+                    <p>O mediador (professor/tutor) pergunta à turma: "Quais são os 'conflitos' ou 'tensões' que vocês já percebem na vida universitária?".</p>
+                    <p>Anote no quadro respostas como: "calouros vs. veteranos", "alunos vs. reitoria", "ricos vs. pobres para pagar as festas", "quem tem carro vs. quem pega ônibus", "alunos de humanas vs. exatas", etc.</p>
+                    <p>Introduza o conceito de <strong>"Luta de Classes"</strong> de Marx, explicando que ele via a sociedade dividida em grupos com interesses conflitantes. Diga que a atividade vai explorar isso.</p>
+                </div>
+                
+                <div class="step">
+                    <h3><span class="step-number">2</span> A Divisão das "Classes" (5 min)</h3>
+                    <p>Divida a sala aleatoriamente em dois grupos:</p>
+                    <ul>
+                        <li><strong>Grupo A: A Burguesia Universitária:</strong> São os "donos dos meios de produção". Sua missão é manter o controle e a ordem. Eles decidem as regras das festas, o preço do xerox, controlam os grupos de estudo mais influentes, etc.</li>
+                        <li><strong>Grupo B: O Proletariado Universitário:</strong> São a "massa trabalhadora". Sua missão é sobreviver à universidade com baixos recursos, lidar com as regras impostas e tentar mudar o sistema.</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h3><span class="step-number">3</span> Criação do "Manifesto do Calouro" (20 min)</h3>
+                    <p>Cada grupo se reúne para criar a sua própria versão de um "manifesto".</p>
+                    <ul>
+                        <li><strong>Grupo A (Burguesia):</strong> Cria um "Manifesto pela Ordem e Tradição Universitária". Eles devem listar 3-4 "leis" ou "regras" que mantêm o status quo a seu favor (ex.: "Os veteranos têm direito à primeira fila do bandejão"; "As festas devem ser organizadas apenas por nós").</li>
+                        <li><strong>Grupo B (Proletariado):</strong> Cria o "Manifesto do Calouro Revolucionário". Eles devem listar 3-4 "reivindicações" para derrubar a opressão (ex.: "Abaixo o preço do xerox!"; "Queremos voz no centro acadêmico!"; "Fim do trote humilhante!").</li>
+                    </ul>
+                    <p>Incentive a criatividade! Podem usar gírias, memes e situações reais do campus.</p>
+                </div>
+                
+                <div class="step">
+                    <h3><span class="step-number">4</span> O Grande Debate (10 min)</h3>
+                    <p>Cada grupo escolhe um representante para ler o seu manifesto para a turma.</p>
+                    <p>Após as leituras, abre-se um debate rápido:</p>
+                    <ul>
+                        <li>Para o Grupo A: "Por que essas regras são 'justas' para vocês?"</li>
+                        <li>Para o Grupo B: "Como vocês planejam colocar suas reivindicações em prática? Fariam uma greve? Um protesto?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h3><span class="step-number">5</span> Debriefing e Conclusão (5-10 min)</h3>
+                    <p>O mediador faz a ligação entre a atividade e o Manifesto real:</p>
+                    <ul>
+                        <li>"Assim como na atividade, Marx via a sociedade dividida entre os que controlam os meios de produção (burguesia) e os que vendem sua força de trabalho (proletariado)."</li>
+                        <li>"O 'Manifesto do Calouro Revolucionário' de vocês é, em essência, o mesmo apelo do Manifesto Comunista: unir-se para transformar uma realidade considerada injusta."</li>
+                    </ul>
+                    <p>Reforce que a atividade não era para "escolher um lado certo", mas para <strong>vivenciar a dinâmica do conflito de classes</strong> que Marx descreveu, tornando a teoria muito mais tangível e memorável.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Resultado Esperado</h3>
+                    <p>Os alunos sairão da atividade com uma compreensão prática e divertida dos conceitos de luta de classes, burguesia, proletariado e revolução, conseguindo relacioná-los não só com a obra de Marx, mas também com dinâmicas de poder em seu próprio cotidiano.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Material educativo sobre O Manifesto do Partido Comunista</p>
+        <p>Desenvolvido para fins acadêmicos</p>
+    </footer>
+
+    <script>
+        // Sistema de abas
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove a classe active de todas as abas e conteúdos
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Adiciona a classe active à aba clicada
+                button.classList.add('active');
+                
+                // Mostra o conteúdo correspondente
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Sistema do Quiz
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove a seleção de todas as opções da mesma pergunta
+                const question = option.closest('.quiz-question');
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Seleciona a opção clicada
+                option.classList.add('selected');
+            });
+        });
+        
+        // Verificar respostas do quiz
+        document.getElementById('check-answers').addEventListener('click', () => {
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                const selectedOption = question.querySelector('.quiz-option.selected');
+                const resultBox = question.querySelector('.result-box');
+                
+                if (selectedOption) {
+                    const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+                    
+                    if (isCorrect) {
+                        resultBox.textContent = 'Resposta correta!';
+                        resultBox.className = 'result-box correct';
+                        selectedOption.classList.add('correct');
+                    } else {
+                        resultBox.textContent = 'Resposta incorreta. Tente novamente!';
+                        resultBox.className = 'result-box incorrect';
+                        selectedOption.classList.add('incorrect');
+                        
+                        // Mostrar a resposta correta
+                        const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                        correctOption.classList.add('correct');
+                    }
+                    
+                    resultBox.style.display = 'block';
+                } else {
+                    const resultBox = question.querySelector('.result-box');
+                    resultBox.textContent = 'Por favor, selecione uma resposta.';
+                    resultBox.className = 'result-box incorrect';
+                    resultBox.style.display = 'block';
+                }
+            });
+        });
+        
+        // Reiniciar quiz
+        document.getElementById('reset-quiz').addEventListener('click', () => {
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            document.querySelectorAll('.result-box').forEach(box => {
+                box.style.display = 'none';
+                box.textContent = '';
+            });
+        });
+    </script>
+</body>
+</html>
